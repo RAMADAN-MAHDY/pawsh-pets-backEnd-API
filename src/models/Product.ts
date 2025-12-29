@@ -9,7 +9,7 @@ export interface IProduct extends Document {
   price: number;
   rating: number;
   isFavorite: boolean;
-  category: Types.ObjectId | ICategory;
+  categoryId: Types.ObjectId | ICategory;
   createdAt: Date; 
   updatedAt: Date;
 }
@@ -43,7 +43,7 @@ const productSchema = new Schema<IProduct>(
       max: 5,
       default: 0,
     },
-    category: {
+    categoryId: {
       type: Schema.Types.ObjectId,
       ref: "Category",
       required: true,

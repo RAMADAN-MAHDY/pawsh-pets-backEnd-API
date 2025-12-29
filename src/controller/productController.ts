@@ -18,27 +18,25 @@ export const createProduct = async (req: AuthRequest, res: Response): Promise<vo
       weight,
       price,
       rating,
-      isFavorite,
-      category,
+      categoryId,
     } = req.body;
 
-    if (!title || !weight || !price || !category) {
+    if (!title || !weight || !price || !categoryId || !uploadResult.url || uploadResult.url.length === 0 || description === undefined || description === null
+    ) {
       res.status(400).json({ message: "Missing required fields" });
       return;
     }
 
-    const newProduct = new Product({
+    const newProduct = await Product.create({
       title,
       description,
       image: uploadResult.url,
       weight,
       price,
       rating: rating || 0,
-      isFavorite: isFavorite || false,
-      category,
+      categoryId,
     });
 
-    await newProduct.save();
 
     res.status(201).json({ message: "Product created successfully", product: newProduct });
   } catch (error) {
@@ -49,7 +47,7 @@ export const createProduct = async (req: AuthRequest, res: Response): Promise<vo
 
 export const getProducts = async (req: Request, res: Response): Promise<void> => {
   try {
-    const products = await Product.find().populate("category");
+    const products = await Product.find().populate("categoryId");
     res.status(200).json({ products });
   } catch (error) {
     console.error("Error fetching products:", error);
@@ -60,7 +58,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
 export const getProductById = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const product = await Product.findById(id).populate("category");
+    const product = await Product.findById(id).populate("categoryId");
 
     if (!product) {
       res.status(404).json({ message: "Product not found" });
@@ -77,7 +75,7 @@ export const getProductById = async (req: Request, res: Response): Promise<void>
 export const getProductsByCategory = async (req: Request, res: Response): Promise<void> => {
   try {
     const { categoryId } = req.params;
-    const products = await Product.find({ category: categoryId }).populate("category");
+    const products = await Product.find({ category: categoryId }).populate("categoryId");
     res.status(200).json({ products });
   } catch (error) {
     console.error("Error fetching products by category:", error);

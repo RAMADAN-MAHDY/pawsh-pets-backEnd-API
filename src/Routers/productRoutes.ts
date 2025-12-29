@@ -6,7 +6,7 @@ import upload from "../middlewares/upload.js";
 
 const router = Router();
 
-// router.post("/products", authMiddleware, adminAuthMiddleware, upload.single("image"), createProduct);
+router.post("/Add_products", authMiddleware, adminAuthMiddleware, upload.single("image"), createProduct);
 router.get("/products", getProducts);
 router.get("/products/:id", getProductById);
 router.get("/products/category/:categoryId", getProductsByCategory);

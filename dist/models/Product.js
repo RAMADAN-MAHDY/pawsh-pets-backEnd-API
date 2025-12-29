@@ -27,7 +27,7 @@ const productSchema = new Schema({
         max: 5,
         default: 0,
     },
-    category: {
+    categoryId: {
         type: Schema.Types.ObjectId,
         ref: "Category",
         required: true,

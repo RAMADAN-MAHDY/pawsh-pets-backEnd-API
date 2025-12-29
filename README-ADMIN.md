@@ -548,8 +548,7 @@ Future<void> getCategoryById(String categoryId) async {
   - `weight`: `number` - **مطلوب**
   - `price`: `number` - **مطلوب**
   - `rating`: `number` (اختياري، الافتراضي 0)
-  - `isFavorite`: `boolean` (اختياري، الافتراضي `false`)
-  - `category`: `string` (معرف الفئة) - **مطلوب**
+  - `categoryId`: `string` (معرف الفئة) - **مطلوب**
 - **الاستجابة (Response)**:
   ```json
   {
@@ -562,8 +561,7 @@ Future<void> getCategoryById(String categoryId) async {
       "weight": "number",
       "price": "number",
       "rating": "number",
-      "isFavorite": "boolean",
-      "category": "category_id",
+      "categoryId": "category_id",
       "createdAt": "ISO Date",
       "updatedAt": "ISO Date"
     }
@@ -582,7 +580,7 @@ import 'package:async/async.dart';
 import 'dart:io';
 
 Future<void> createProduct(String adminToken, File imageFile, Map<String, String> productData) async {
-  final url = Uri.parse('http://localhost:3000/api/products');
+  final url = Uri.parse('http://localhost:3000/api/Add_products');
   var request = http.MultipartRequest('POST', url);
 
   request.headers['Authorization'] = 'Bearer $adminToken';
@@ -638,8 +636,7 @@ Future<void> createProduct(String adminToken, File imageFile, Map<String, String
         "weight": "number",
         "price": "number",
         "rating": "number",
-        "isFavorite": "boolean",
-        "category": {
+        "categoryId": {
           "_id": "category_id",
           "name": "string"
         },
@@ -655,7 +652,7 @@ Future<void> createProduct(String adminToken, File imageFile, Map<String, String
 ```javascript
 const fetchProducts = async () => {
   try {
-    const response = await fetch('/api/products');
+    const response = await fetch('/api/Add_products');
     const data = await response.json();
     if (response.ok) {
       console.log('Products:', data.products);
@@ -687,8 +684,7 @@ const fetchProducts = async () => {
       "weight": "number",
       "price": "number",
       "rating": "number",
-      "isFavorite": "boolean",
-      "category": {
+      "categoryId": {
         "_id": "category_id",
         "name": "string"
       },
@@ -712,8 +708,7 @@ const fetchProducts = async () => {
   - `weight`: `number` (اختياري)
   - `price`: `number` (اختياري)
   - `rating`: `number` (اختياري)
-  - `isFavorite`: `boolean` (اختياري)
-  - `category`: `string` (معرف الفئة، اختياري)
+  - `categoryId`: `string` (معرف الفئة، اختياري)
 - **الاستجابة (Response)**:
   ```json
   {

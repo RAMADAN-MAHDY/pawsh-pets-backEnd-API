@@ -33,5 +33,6 @@ const productSchema = new Schema({
         required: true,
     },
 }, { timestamps: true });
+productSchema.index({ title: "text", description: "text" });
 const Product = model("Product", productSchema);
 export default Product;

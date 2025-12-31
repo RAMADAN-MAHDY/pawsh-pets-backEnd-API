@@ -10,6 +10,7 @@ import Animal from './Routers/animalRoutes.js';
 import categoryRoutes from './Routers/categoryRoutes.js';
 import productRoutes from './Routers/productRoutes.js';
 import favoriteRoutes from './Routers/favoriteRoutes.js';
+import searchRoutes from './Routers/search.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
@@ -39,12 +40,14 @@ app.use('/api', Animal);
 app.use('/api', categoryRoutes);
 app.use('/api', productRoutes);
 app.use('/api', favoriteRoutes);
+app.use('/api', searchRoutes);
 app.get('/', (req, res) => {
     // seedHotels();   //  add this line to seed data hotels 
     // seedProducts(); // Uncomment to seed products and categories
     // seedCategories();
     // seedProducts();
     // deleteProducts(); // Uncomment to delete all products
+    //  deleteProducts();
     res.json({ message: 'API is running...' });
     // res.send('API is running...');
 });

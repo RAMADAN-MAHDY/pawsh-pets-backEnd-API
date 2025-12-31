@@ -4,9 +4,9 @@
   "main": "dist/server.js",
   "type": "module",
   "scripts": {
-    "build": "tsc",
-    "start": "npm run build && node dist/server.js",
-    "dev": "nodemon",
+    "build": "node init && tsc",
+    "start": "node init && npm run build && node dist/server.js",
+    "dev": "node init && nodemon",
     "lint": "eslint 'src/**/*.ts'"
   },
   "keywords": [],
